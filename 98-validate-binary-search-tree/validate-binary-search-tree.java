@@ -15,18 +15,26 @@
  */
 class Solution {
     public boolean isValidBST(TreeNode root) {
-        List<Integer> ls = new ArrayList<>();
-        inorder(root, ls);
-        for(int i=1; i<ls.size(); i++){
-            if(ls.get(i-1) >= ls.get(i))
-                return false;
-        }
-        return true;
+        // List<Integer> ls = new ArrayList<>();
+        // inorder(root, ls);
+        // for(int i=1; i<ls.size(); i++){
+        //     if(ls.get(i-1) >= ls.get(i))
+        //         return false;
+        // }
+        // return true;
+
+        return helper(root, Long.MIN_VALUE , Long.MAX_VALUE);
     }
-    public void inorder(TreeNode root ,List<Integer> ls ){
-        if(root == null) return;
-        inorder(root.left, ls);
-        ls.add(root.val);
-        inorder(root.right, ls);
+    // public void inorder(TreeNode root ,List<Integer> ls ){
+    //     if(root == null) return;
+    //     inorder(root.left, ls);
+    //     ls.add(root.val);
+    //     inorder(root.right, ls);
+    // }
+
+    public boolean helper(TreeNode root , long minval, long maxval){
+        if(root == null) return true;
+        if(root.val >= maxval || root.val <= minval) return false;
+        return helper(root.left, minval, root.val) && helper(root.right, root.val, maxval);
     }
 }
